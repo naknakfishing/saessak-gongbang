@@ -172,3 +172,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .top nav { gap: 18px; }
   .notice-list details summary, .notice-list .n-link { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* 좁은 휴대폰: 머리 메뉴는 '공지사항'만 (문의 버튼은 본문에 크게 있음) */
+.top .wrap { gap: 20px; }
+@media (max-width: 560px) {
+  .top nav a[href$="#contact"] { display: none; }
+}
