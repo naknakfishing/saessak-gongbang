@@ -31,8 +31,8 @@ a { color: inherit; }
 /* 머리 */
 .top { padding: 28px 0; }
 .top .wrap { display: flex; justify-content: space-between; align-items: center; }
-.brand { font-family: var(--serif); font-weight: 700; font-size: 1.25rem; text-decoration: none; letter-spacing: 0.02em; }
-.top-link { font-size: 0.95rem; color: var(--muted); text-decoration: none; padding: 10px 0; }
+.brand { white-space: nowrap; font-family: var(--serif); font-weight: 700; font-size: 1.25rem; text-decoration: none; letter-spacing: 0.02em; }
+.top-link { white-space: nowrap; font-size: 0.95rem; color: var(--muted); text-decoration: none; padding: 10px 0; }
 .top-link:hover { color: var(--porcelain); }
 
 /* 첫 화면 */
