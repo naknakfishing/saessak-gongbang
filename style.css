@@ -178,3 +178,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 @media (max-width: 560px) {
   .top nav a[href$="#contact"] { display: none; }
 }
+
+/* 일본어 페이지: 일본어 글꼴, 띄어쓰기 없는 문장도 자연스럽게 줄바꿈 */
+html[lang="ja"] {
+  --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --sans: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+}
+html[lang="ja"] body { word-break: normal; overflow-wrap: anywhere; line-break: strict; }
+html[lang="ja"] .hero h1 { letter-spacing: 0.02em; }

@@ -20,6 +20,7 @@
     <nav>
       <a class="top-link" href="notices.html" aria-current="page">공지사항</a>
       <a class="top-link" href="/#contact">수업 문의하기</a>
+      <a class="top-link lang" href="ja/notices.html" lang="ja" hreflang="ja">日本語</a>
     </nav>
   </div>
 </header>
@@ -43,37 +44,6 @@
   </div>
 </footer>
 
-<script>
-  // 공지는 notices.json 에 [{ "id": "2026-12-20-1", "date": "2026-12-20", "title": "...", "body": "..." }] 꼴로 적는다.
-  const list = document.getElementById("notice-list");
-  const empty = document.getElementById("notice-empty");
-  const fmt = (d) => d.replaceAll("-", ".");
-
-  fetch("notices.json", { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : []))
-    .then((rows) => {
-      rows = (Array.isArray(rows) ? rows : []).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-      if (!rows.length) return;
-      const open = decodeURIComponent(location.hash.slice(1));
-      for (const n of rows) {
-        const li = document.createElement("li");
-        const det = document.createElement("details");
-        det.id = n.id;
-        if (n.id === open) det.open = true;
-        const sum = document.createElement("summary");
-        const t = document.createElement("span"); t.className = "n-title"; t.textContent = n.title;
-        const tm = document.createElement("time"); tm.dateTime = n.date; tm.textContent = fmt(n.date);
-        sum.append(t, tm);
-        const body = document.createElement("div"); body.className = "n-body"; body.textContent = n.body || "";
-        det.append(sum, body);
-        li.append(det);
-        list.append(li);
-      }
-      list.hidden = false;
-      empty.hidden = true;
-      if (open) document.getElementById(open)?.scrollIntoView();
-    })
-    .catch(() => {});
-</script>
+<script src="site.js"></script>
 </body>
 </html>

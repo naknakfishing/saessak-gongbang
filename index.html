@@ -23,6 +23,7 @@
     <nav>
       <a class="top-link" href="notices.html">공지사항</a>
       <a class="top-link" href="#contact">수업 문의하기</a>
+      <a class="top-link lang" href="ja/" lang="ja" hreflang="ja">日本語</a>
     </nav>
   </div>
 </header>
@@ -59,7 +60,7 @@
     <div class="wrap split">
       <h2>도자기가 처음인<br>직장인을 위한 수업</h2>
       <div class="prose">
-        <p>원데이 클래스는 경험이 없는 분을 기준으로 진행해요. 준비물을 따로 챙기지 않아도 되고, 흙 만지는 법부터 차근차근 함께해요.</p>
+        <p>원데이 클래스는 경험이 없는 분을 기준으로 진행해요. 흙 만지는 법부터 차근차근 함께해요.</p>
         <p class="soft">수업에서 무엇을 만드는지, 어떤 순서로 진행하는지는 정리되는 대로 이곳에 자세히 적어 둘게요.</p>
       </div>
     </div>
@@ -130,47 +131,10 @@
 <footer>
   <div class="wrap">
     <span>새싹 공방 원데이 클래스</span>
-    <span>연락 방법은 준비 중이에요</span>
+    <span id="contact-foot">연락 방법은 준비 중이에요</span>
   </div>
 </footer>
 
-<script>
-  // 최근 공지 3개 (notices.json)
-  fetch("notices.json", { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : []))
-    .then((rows) => {
-      rows = (Array.isArray(rows) ? rows : []).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3);
-      if (!rows.length) return;
-      const ul = document.getElementById("home-notices");
-      for (const n of rows) {
-        const li = document.createElement("li");
-        const a = document.createElement("a"); a.className = "n-link"; a.href = "notices.html#" + encodeURIComponent(n.id);
-        const t = document.createElement("span"); t.className = "n-title"; t.textContent = n.title;
-        const tm = document.createElement("time"); tm.dateTime = n.date; tm.textContent = String(n.date).replaceAll("-", ".");
-        a.append(t, tm); li.append(a); ul.append(li);
-      }
-      ul.hidden = false;
-      document.getElementById("home-notices-empty").hidden = true;
-    })
-    .catch(() => {});
-
-  // 연락 방법이 정해지면 여기 한 곳만 채운다.
-  // 예) 카카오톡 채널 주소 'https://pf.kakao.com/...' 또는 전화 'tel:010...'
-  const CONTACT_URL = "";
-
-  const btn = document.getElementById("contact-btn");
-  const status = document.getElementById("contact-status");
-
-  if (CONTACT_URL) {
-    btn.href = CONTACT_URL;
-    if (CONTACT_URL.startsWith("http")) { btn.target = "_blank"; btn.rel = "noopener"; }
-    document.querySelector("footer .wrap span:last-child").textContent = "문의는 위 버튼으로 받아요";
-  } else {
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      status.textContent = "연락 방법을 준비하고 있어요. 곧 이 버튼으로 바로 연결해 드릴게요.";
-    });
-  }
-</script>
+<script src="site.js"></script>
 </body>
 </html>
